@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Divoo</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#050505;--ink:#f6f1ec;--mute:#a79c92;--or:#ff7a1a;--or2:#ffb066;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);--ok:#7be0a2}
+*,*::before,*::after{box-sizing:inherit}
+html{height:100%;color-scheme:dark;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none}
+.o1{width:420px;height:420px;background:#ff6a00;top:-120px;left:-100px;opacity:.55}
+.o2{width:360px;height:360px;background:#ff9a3d;bottom:-140px;right:-80px;opacity:.35}
+.o3{width:240px;height:240px;background:#c23d00;top:45%;left:48%;opacity:.3}
+.app{position:relative;z-index:1;display:grid;grid-template-columns:230px 1fr;gap:18px;max-width:1180px;margin:0 auto;padding:18px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:26px;backdrop-filter:blur(28px) saturate(170%);-webkit-backdrop-filter:blur(28px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 18px 50px rgba(0,0,0,.45)}
+aside{padding:20px 14px;position:sticky;top:18px;height:fit-content}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;letter-spacing:-.03em;padding:0 8px 18px}
+.logo i{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,var(--or2),var(--or));display:grid;place-items:center;color:#1a0b00;font-style:normal;font-weight:800;box-shadow:0 6px 20px rgba(255,122,26,.5)}
+nav button{all:unset;cursor:pointer;display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border-radius:15px;color:var(--mute);font-weight:500}
+nav button:hover{color:var(--ink)}
+nav button:focus-visible,.btn:focus-visible,.chip:focus-visible{outline:2px solid var(--or2);outline-offset:2px}
+nav button.on{background:rgba(255,122,26,.18);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,150,60,.4)}
+.team{margin-top:22px;padding:12px;border-radius:18px;background:rgba(0,0,0,.28);font-size:13px;color:var(--mute)}
+.av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(145deg,#3a3a3a,#111);border:1px solid var(--line);font-size:12px;color:var(--ink);margin-right:-6px}
+.av.a{background:linear-gradient(145deg,var(--or2),var(--or));color:#1a0b00;font-weight:700}
+main{min-width:0}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:6px 4px 18px;flex-wrap:wrap}
+h1{margin:0;font-size:32px;letter-spacing:-.035em;font-weight:700}
+.sub{color:var(--mute);margin-top:2px}
+.btn{all:unset;cursor:pointer;padding:11px 18px;border-radius:999px;font-weight:600;background:linear-gradient(145deg,var(--or2),var(--or));color:#1a0b00;box-shadow:0 8px 24px rgba(255,122,26,.45)}
+.btn.g{background:var(--glass);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.view{display:none}.view.on{display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.stat{padding:18px}
+.stat b{display:block;font-size:30px;letter-spacing:-.03em;margin-top:4px}
+.stat span{color:var(--mute);font-size:13px}
+.stat em{font-style:normal;font-size:12px;color:var(--ok)}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+.card{padding:20px}
+.card h2{margin:0 0 12px;font-size:17px;letter-spacing:-.02em}
+.row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.th{width:44px;height:44px;border-radius:13px;background:linear-gradient(145deg,#2a2a2a,#0e0e0e);border:1px solid var(--line);display:grid;place-items:center;font-size:20px;flex:none}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.row .t small{color:var(--mute)}
+.tag{padding:4px 10px;border-radius:999px;font-size:12px;background:rgba(255,122,26,.18);color:var(--or2);white-space:nowrap}
+.tag.ok{background:rgba(123,224,162,.15);color:var(--ok)}
+.tag.w{background:rgba(255,255,255,.1);color:var(--mute)}
+.chart svg{width:100%;height:auto;display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);font-size:13px}
+.chip.on{background:rgba(255,122,26,.25);box-shadow:inset 0 0 0 1px rgba(255,150,60,.6)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+.day{min-height:96px;padding:10px;border-radius:16px;background:rgba(0,0,0,.25);border:1px solid var(--line);font-size:12px;color:var(--mute)}
+.day b{color:var(--ink);font-size:13px}
+.day.today{border-color:var(--or);box-shadow:0 0 0 1px var(--or) inset}
+.pill{display:block;margin-top:6px;padding:4px 7px;border-radius:9px;background:rgba(255,122,26,.22);color:var(--or2);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.offer{padding:16px}
+.offer .img{height:110px;border-radius:16px;background:linear-gradient(135deg,rgba(255,122,26,.35),rgba(0,0,0,.4));display:grid;place-items:center;font-size:40px;margin-bottom:12px}
+.offer b{display:block}
+.price{font-size:20px;font-weight:700;letter-spacing:-.02em;margin:6px 0 10px}
+.price s{color:var(--mute);font-size:13px;font-weight:400;margin-left:6px}
+.tabbar{display:none}
+@media(max-width:860px){
+ .app{grid-template-columns:1fr;padding:14px 14px 96px}
+ aside{display:none}
+ .stats{grid-template-columns:1fr 1fr}
+ .grid,.offers{grid-template-columns:1fr}
+ .cal{grid-template-columns:repeat(2,1fr)}
+ h1{font-size:26px}
+ .tabbar{display:flex;position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;padding:8px;justify-content:space-around}
+ .tabbar button{all:unset;cursor:pointer;padding:10px 16px;border-radius:18px;color:var(--mute);font-size:13px;text-align:center}
+ .tabbar button.on{background:rgba(255,122,26,.25);color:var(--ink)}
+}
+@media(prefers-reduced-motion:no-preference){.o1{animation:dr 18s ease-in-out infinite alternate}@keyframes dr{to{transform:translate(60px,40px)}}}
+</style>
+</head>
+<body>
+<div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+<div class="app">
+ <aside class="glass">
+  <div class="logo"><i>D</i>Divoo</div>
+  <nav id="nav">
+   <button data-v="painel" class="on">Painel</button>
+   <button data-v="agenda">Agenda</button>
+   <button data-v="ofertas">Ofertas</button>
+  </nav>
+  <div class="team">Equipe<br><span class="av a">V</span><span class="av">P</span><br><small>2 pessoas gerenciando</small></div>
+ </aside>
+ <main>
+  <header class="top">
+   <div><h1 id="title">Painel</h1><div class="sub" id="sub">Resumo da semana</div></div>
+   <div style="display:flex;gap:8px"><button class="btn g">Cupom do dia</button><button class="btn">Nova oferta</button></div>
+  </header>
+
+  <section class="view on" id="painel">
+   <div class="stats">
+    <div class="glass stat"><span>Cliques</span><b>2.481</b><em>+18% na semana</em></div>
+    <div class="glass stat"><span>Posts agendados</span><b>14</b><em>3 hoje</em></div>
+    <div class="glass stat"><span>Ofertas ativas</span><b>37</b><em>5 expiram em breve</em></div>
+    <div class="glass stat"><span>Comissão estimada</span><b>R$ 612</b><em>+9%</em></div>
+   </div>
+   <div class="grid">
+    <div class="glass card chart">
+     <h2>Cliques nos últimos 7 dias</h2>
+     <svg viewBox="0 0 520 190" role="img" aria-label="Gráfico de cliques por dia">
+      <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a1a" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></linearGradient></defs>
+      <path d="M0 150 C60 140 80 100 130 110 S210 60 260 80 S350 120 390 70 S470 30 520 40 L520 190 L0 190Z" fill="url(#g)"/>
+      <path d="M0 150 C60 140 80 100 130 110 S210 60 260 80 S350 120 390 70 S470 30 520 40" fill="none" stroke="#ffb066" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="520" cy="40" r="6" fill="#ff7a1a"/>
+      <g fill="#a79c92" font-size="12"><text x="0" y="184">seg</text><text x="85" y="184">ter</text><text x="170" y="184">qua</text><text x="255" y="184">qui</text><text x="340" y="184">sex</text><text x="425" y="184">sáb</text><text x="490" y="184">dom</text></g>
+     </svg>
+    </div>
+    <div class="glass card">
+     <h2>Próximos envios</h2>
+     <div class="row"><div class="th">🎧</div><div class="t"><b>Fone Bluetooth i12</b><small>Hoje, 12:30 · WhatsApp</small></div><span class="tag">Fila</span></div>
+     <div class="row"><div class="th">🍳</div><div class="t"><b>Air Fryer 4L</b><small>Hoje, 18:00 · Instagram</small></div><span class="tag">Fila</span></div>
+     <div class="row"><div class="th">👟</div><div class="t"><b>Tênis running</b><small>Amanhã, 09:00 · WhatsApp</small></div><span class="tag w">Rascunho</span></div>
+    </div>
+   </div>
+   <div class="glass card" style="margin-top:14px">
+    <h2>Melhores ofertas</h2>
+    <div class="row"><div class="th">📱</div><div class="t"><b>Capinha magnética</b><small>Shopee</small></div><b>412 cliques</b></div>
+    <div class="row"><div class="th">💡</div><div class="t"><b>Luminária LED</b><small>Mercado Livre</small></div><b>356 cliques</b></div>
+    <div class="row"><div class="th">🧴</div><div class="t"><b>Kit organizador</b><small>Shopee</small></div><b>291 cliques</b></div>
+   </div>
+  </section>
+
+  <section class="view" id="agenda">
+   <div class="chips"><button class="chip on">Todos os canais</button><button class="chip">WhatsApp</button><button class="chip">Instagram</button></div>
+   <div class="glass card"><h2>Semana de 30 de novembro</h2>
+    <div class="cal">
+     <div class="day today"><b>Seg 30</b><span class="pill">12:30 Fone i12</span><span class="pill">18:00 Air Fryer</span></div>
+     <div class="day"><b>Ter 1</b><span class="pill">09:00 Tênis</span></div>
+     <div class="day"><b>Qua 2</b><span class="pill">12:00 Luminária</span></div>
+     <div class="day"><b>Qui 3</b></div>
+     <div class="day"><b>Sex 4</b><span class="pill">19:00 Kit casa</span></div>
+     <div class="day"><b>Sáb 5</b><span class="pill">10:00 Capinha</span></div>
+     <div class="day"><b>Dom 6</b></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="view" id="ofertas">
+   <div class="chips"><button class="chip on">Todas</button><button class="chip">Shopee</button><button class="chip">Mercado Livre</button><button class="chip">Expirando</button></div>
+   <div class="offers">
+    <div class="glass offer"><div class="img">🎧</div><b>Fone Bluetooth i12</b><div class="price">R$ 39,90<s>R$ 89,90</s></div><span class="tag">Shopee</span> <button class="btn" style="padding:7px 14px;margin-left:6px">Agendar</button></div>
+    <div class="glass offer"><div class="img">🍳</div><b>Air Fryer 4L</b><div class="price">R$ 249<s>R$ 399</s></div><span class="tag">Mercado Livre</span> <button class="btn" style="padding:7px 14px;margin-left:6px">Agendar</button></div>
+    <div class="glass offer"><div class="img">💡</div><b>Luminária LED</b><div class="price">R$ 24,50<s>R$ 49</s></div><span class="tag">Shopee</span> <button class="btn" style="padding:7px 14px;margin-left:6px">Agendar</button></div>
+   </div>
+  </section>
+ </main>
+</div>
+<div class="glass tabbar" id="tabbar">
+ <button data-v="painel" class="on">Painel</button><button data-v="agenda">Agenda</button><button data-v="ofertas">Ofertas</button>
+</div>
+<script>
+var T={painel:["Painel","Resumo da semana"],agenda:["Agenda","Posts programados por dia"],ofertas:["Ofertas","Produtos prontos para divulgar"]};
+function go(v){
+ document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("on",e.id===v)});
+ document.querySelectorAll("[data-v]").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
+ document.getElementById("title").textContent=T[v][0];document.getElementById("sub").textContent=T[v][1];
+}
+document.querySelectorAll("[data-v]").forEach(function(b){b.addEventListener("click",function(){go(b.dataset.v)})});
+document.querySelectorAll(".chips").forEach(function(c){c.addEventListener("click",function(e){if(!e.target.classList.contains("chip"))return;c.querySelectorAll(".chip").forEach(function(x){x.classList.remove("on")});e.target.classList.add("on")})});
+</script>
+</body>
+</html>
